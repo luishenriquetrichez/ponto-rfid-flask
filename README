@@ -1,0 +1,117 @@
+# 🕒 Sistema de Ponto RFID com Raspberry Pi + Flask
+
+Este projeto implementa um **sistema de controle de ponto eletrônico** usando uma **Raspberry Pi**, **leitor RFID (MFRC522)** e **API Flask**.
+
+Ao aproximar uma tag RFID, a Raspberry registra o ponto (entrada ou saída) automaticamente e envia os dados para uma API que armazena tudo em um banco SQLite.  
+O sistema também exibe os registros em uma interface web e permite exportar os dados em CSV.
+
+---
+
+## 🚀 Funcionalidades
+
+✅ Leitura de tags RFID (MFRC522)  
+✅ Registro automático de entrada/saída  
+✅ Interface web simples para visualização dos pontos  
+✅ Exportação em CSV  
+✅ Feedback sonoro via buzzer (sucesso/erro)  
+✅ Banco de dados SQLite integrado
+
+---
+
+## 🧩 Estrutura do Projeto
+
+ponto_rfid/
+├── app.py # Servidor Flask e API REST
+├── rfid_to_api_buzzer.py # Código da Raspberry que lê o RFID e envia para a API
+├── requirements.txt # Dependências Python
+└── README.md # Documentação
+
+
+---
+
+## ⚙️ Instalação
+
+### 1️⃣ Clonar o repositório
+```bash
+git clone https://github.com/<SEU_USUARIO>/ponto-rfid-flask.git
+cd ponto-rfid-flask
+
+2️⃣ Instalar dependências
+pip install -r requirements.txt
+
+
+🧠 Certifique-se de ter a biblioteca mfrc522 e o módulo RPi.GPIO compatíveis com sua versão do Raspberry Pi OS.
+
+🖥️ Executando o Servidor Flask
+python3 app.py
+
+
+O servidor ficará acessível em:
+
+👉 http://localhost:5000
+
+ou via rede local:
+👉 http://<ip-da-raspberry>:5000
+
+💳 Executando o Leitor RFID
+
+Em outro terminal:
+
+python3 rfid_to_api_buzzer.py
+
+
+Aproxime a tag RFID no leitor.
+Você ouvirá:
+
+🔊 1 beep: registro feito com sucesso
+
+🔊 2 beeps: erro (tag desconhecida ou falha de conexão)
+
+🌐 Interface Web
+
+Abra no navegador:
+
+http://<ip-da-raspberry>:5000
+
+
+Você verá uma tabela com todos os registros e um botão Exportar CSV.
+
+🗃️ Banco de Dados
+
+O sistema usa SQLite (arquivo ponto.db).
+
+Tabelas:
+
+usuarios → tags e nomes dos funcionários
+
+batidas → histórico de entradas e saídas
+
+Para adicionar novos usuários, basta inserir no banco:
+
+INSERT INTO usuarios (tag, nome) VALUES ("123456789", "Novo Funcionário");
+
+🔧 Hardware Usado
+
+Raspberry Pi (qualquer modelo com GPIO e SPI)
+
+Leitor RFID MFRC522
+
+Buzzer passivo (pino GPIO18)
+
+Cartões ou chaveiros RFID (13.56 MHz)
+
+Conexão típica (SPI):
+
+MFRC522	Raspberry Pi
+SDA	GPIO 8 (CE0)
+SCK	GPIO 11 (SCLK)
+MOSI	GPIO 10 (MOSI)
+MISO	GPIO 9 (MISO)
+GND	GND
+RST	GPIO 25
+3.3V	3.3V
+
+Autor 
+
+Camila DElla Mea 1118927
+Luis Henrique Trichez 1135486

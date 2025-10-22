@@ -1,0 +1,4 @@
+Flask
+requests
+mfrc522
+RPi.GPIO
